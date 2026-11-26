@@ -3,7 +3,7 @@ import axios from "axios";
 import MovieActor from "./MovieActor";
 import fallback from "../../../public/img/fallback.png"
 
-const FreeMovies = (props) => {
+const FreeMovies = () => {
 
     const [movies, setMovies] = useState([]);
     const [photo, setPhoto] = useState([]);
@@ -11,26 +11,58 @@ const FreeMovies = (props) => {
     const [style, setStyle] = useState("largeImg");
     const [activeImage, setActiveImage] = useState(null);
 
+
+
     const handleImageClick = (url) => {
         setActiveImage(url);
     };
+
+
+  
+
+// const options = async () =>{
+//   method: 'GET',
+//   url: 'https://imdb.iamidiotareyoutoo.com/search',
+//   params: {
+//     v: '1'
+//   }
+// }
+
+// try {
+//   const response = await axios.get(url)
+//   console.log(data)
+// } catch (error) {
+//   console.error(error)
+// }
+
+
+
+
+
+
+
+
+
 
     useEffect(() => {
         getMovie();
     }, []);
 
     const getMovie = async () => {
-        const url = `https://imdb.iamidiotareyoutoo.com/search?tt=${props.imdbId}`
-
+        // const url = `https://api.breakingbadquotes.xyz/v1/quotes`
+        const url = `https://supernatural-api.onrender.com/quotes/random`
+        // const url = `https://api.jikan.moe/v4/anime`
+        // const url = `https://api.breakingbadquotes.xyz/v1/quotes`
+// const url = `https://gowatchit.docs.apiary.io`
         try {
             const response = await axios.get(url);
             const data = response.data
-            const dataImg = response.data.main.titleMainImages.edges
 
             setMovies(data);
 
         } catch (err) {
             setError(err);
+
         }
     };
 

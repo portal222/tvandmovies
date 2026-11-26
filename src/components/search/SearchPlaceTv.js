@@ -1,6 +1,8 @@
 import React from "react";
 import SearchTvShow from "./SearchTvShow.js";
 import SearchActors from "./SearchActors.js";
+import StarTrak from "../movies/StarTrak.js";
+import FreeMovies from "../movies/FreeMovies.js";
 
 const SearchPlaceTv = () => {
 
@@ -20,6 +22,8 @@ const SearchPlaceTv = () => {
                     <SearchActors placeholder={'Movies & Series'} linkTo={'/movies'} />
                 </div>
             </div>
+            {/* <StarTrak /> */}
+            <FreeMovies />
         </div>
     )
 }

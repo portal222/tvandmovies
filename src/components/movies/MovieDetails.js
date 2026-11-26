@@ -5,8 +5,6 @@ import { useNavigate } from "react-router-dom";
 import BackToTop from "../BackToTop";
 import MovieOmdb from "./MovieOmdb";
 import Released from "./Released";
-import Loader from "../Loader";
-
 
 const MovieDetails = () => {
 
@@ -23,6 +21,7 @@ const MovieDetails = () => {
 
     useEffect(() => {
         getDetails();
+        getTVdb();
     }, [numId]);
 
     const getDetails = async () => {
@@ -35,7 +34,19 @@ const MovieDetails = () => {
 
             setMovies(data);
             setIsLoading(false);
-            setMovTitle(data.Title);    
+            setMovTitle(data.Title);
+
+        } catch (err) {
+            setError(err);
+        }
+    };
+
+     const getTVdb = async () => {
+
+        const url = `https://api4.thetvdb.com/v4/awards`;
+
+        try {
+            const response = await axios.get(url);
 
         } catch (err) {
             setError(err);
@@ -54,6 +65,10 @@ const MovieDetails = () => {
         try {
             const response = await axios.get(url);
             setMoviTaste(response.data.similar.results)
+
+            console.log("taste dive rezultati", response);
+
+
         } catch (err) {
             setError(err.message);
         }
@@ -64,7 +79,7 @@ const MovieDetails = () => {
         navigate(LinkTo);
     }
 
-   if (movies.Title == null) {
+    if (movies.Title == null) {
         return (
             <div className="detailMain" style={{ paddingTop: "80px" }}>
                 <div className="detailMov">
@@ -106,17 +121,15 @@ const MovieDetails = () => {
                         </div>
                         <div>
                             <MovieOmdb number={movies.imdbID} />
+                  
                         </div>
                         <br></br>
-                  
+
                         <div>
                             <div className="sugestion">
                             </div>
                         </div>
                     </div>
-                </div>
-                <div className="similar">
-                    Similar movies
                 </div>
 
             </div>

@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import breaking from "../../../public/img/braking.jpg";
 import parks from "../../../public/img/parks.jpg";
-import thrones from "../../../public/img/thrones.jpg";
 import final from "../../../public/img/finalSpace.jpg";
 import stranger from "../../../public/img/stranger.jpg";
 import demonS from "../../../public/img/slayer.jpg";
+import south from "../../../public/img/south.jpg";
+import supNat from "../../../public/img/superN.jpg"
 import datas from "../../../public/strangerThings.json";
 import { useNavigate } from "react-router-dom";
 import Loader from "../Loader";
@@ -14,22 +14,22 @@ import Loader from "../Loader";
 const Quotes = () => {
 
     const [error, setError] = useState(null);
-    const [episode, setEpisode] = useState([]);
-    const [got, setGot] = useState([]);
-    const [bead, setBead] = useState([]);
     const [swanson, setSwanson] = useState([]);
     const [finalSpace, setFinalSpace] = useState([]);
     const [slayer, setSlayer] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
+    const [spark, setSpark] = useState([]);
+    const [superN, setSuperN] = useState([]);
+    
 
     const navigate = useNavigate();
 
-    const breakingBead = 169
-    const gameOf = 82
     const parksAnd = 174
     const space = 23314
     const things = 2993
     const demonSlayer = 41469
+    const southP = 112
+    const sNatural = 19
 
     const number = Math.floor(Math.random() * 50);
     const numberThings = Math.floor(Math.random() * 107);
@@ -37,6 +37,7 @@ const Quotes = () => {
     useEffect(() => {
         getApi();
         getSlayer();
+        getSouth();
     }, [])
 
     const getApi = async () => {
@@ -62,7 +63,7 @@ const Quotes = () => {
 
     const getSlayer = async () => {
         const url = `https://api.animechan.io/v1/quotes/random?anime=Demon_Slayer`;
-        const urlBB =`https://ridlejoke-proxy.kvaka32.workers.dev/brebed`;
+        const urlBB = `https://ridlejoke-proxy.kvaka32.workers.dev/brebed`;
 
         try {
             const response = await axios.get(url)
@@ -71,12 +72,31 @@ const Quotes = () => {
             const dataBB = responseBB.data
 
             setSlayer(data);
-            console.log("breking bed", dataBB);
 
         } catch (err) {
             setError(err);
         }
     }
+
+    const getSouth = async () => {
+        const url = `https://southparkquotes.onrender.com/v1/quotes`
+         const urlS = `https://supernatural-api.onrender.com/quotes/random`
+
+        try {
+            const response = await axios.get(url);
+            const responseS = await axios.get(urlS);
+            const data = response.data
+            const dataS = responseS.data
+
+            setSpark(data);
+            setSuperN(dataS.line_0)
+
+        } catch (err) {
+            setError(err);
+        }
+    };
+
+
 
     const clickShow = (showId) => {
         const LinkTo = `/showDetails/${showId}`;
@@ -112,6 +132,56 @@ const Quotes = () => {
                         </p>
                         <p className="nameQ">
                             {datas?.[numberThings]?.author}
+                        </p>
+                    </div>
+                </div>
+                <div className="detailMov">
+                    <p className="cover"
+                        onClick={() => {
+                            clickShow(southP);
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}>
+
+                        <img src={south} alt="" />
+                    </p>
+                    <div>
+                        <p className="titleQ"
+                            onClick={() => {
+                                clickShow(southP);
+                                window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }}>
+                            South Park
+                        </p>
+                        <p className="sentenceQ">
+                            {spark[0]?.quote}
+                        </p>
+                        <p className="nameQ">
+                            {spark[0]?.character}
+                        </p>
+                    </div>
+                </div>
+                    <div className="detailMov">
+                    <p className="cover"
+                        onClick={() => {
+                            clickShow(sNatural);
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}>
+
+                        <img src={supNat} alt="" />
+                    </p>
+                    <div>
+                        <p className="titleQ"
+                            onClick={() => {
+                                clickShow(sNatural);
+                                window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }}>
+                            Supernatural
+                        </p>
+                        <p className="sentenceQ">
+                            {superN?.quote}
+                        </p>
+                        <p className="nameQ">
+                            {superN?.character?.name}
                         </p>
                     </div>
                 </div>

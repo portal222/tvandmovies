@@ -41,6 +41,8 @@ const ResultsTvShow = () => {
             setResults(data.length);
             setResAct(dataAct.length);
 
+            console.log("detalji tv serija", data);
+
         } catch (err) {
             setError(err);
         }

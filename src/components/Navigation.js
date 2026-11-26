@@ -96,7 +96,7 @@ const Navigation = () => {
 
       <div className="footer">
         <hr></hr>
-        <p>Data base from TvMaze, OMDb, TasteDive and EZTV</p>
+        <p>Data base from TvMaze, OMDb and EZTV</p>
         InTerVal &copy;{year}
       </div>
     </>
